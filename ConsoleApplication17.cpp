@@ -17,7 +17,7 @@ public:
 
     Array(int s) {
         if (s < 0) {
-            cout << "Ïîìèëêà: Ðîçì³ð ìàñèâó íå ìîæå áóòè â³ä'ºìíèì. Âñòàíîâëþþ 0.\n";
+            cout << "ÐŸÐ¾Ð¼Ð¸Ð»ÐºÐ°: Ð Ð¾Ð·Ð¼Ñ–Ñ€ Ð¼Ð°ÑÐ¸Ð²Ñƒ Ð½Ðµ Ð¼Ð¾Ð¶Ðµ Ð±ÑƒÑ‚Ð¸ Ð²Ñ–Ð´'Ñ”Ð¼Ð½Ð¸Ð¼. Ð’ÑÑ‚Ð°Ð½Ð¾Ð²Ð»ÑŽÑŽ 0.\n";
             s = 0;
         }
         size = s;
@@ -52,17 +52,17 @@ public:
 
     void fillKeyboard() {
         if (size == 0) return;
-        cout << "Ââåä³òü " << size << " åëåìåíò³â ìàñèâó:\n";
+        cout << "Ð’Ð²ÐµÐ´Ñ–Ñ‚ÑŒ " << size << " ÐµÐ»ÐµÐ¼ÐµÐ½Ñ‚Ñ–Ð² Ð¼Ð°ÑÐ¸Ð²Ñƒ:\n";
         for (int i = 0; i < size; i++)
             cin >> arr[i];
     }
 
     void display() const {
         if (size == 0) {
-            cout << "Ìàñèâ ïîðîæí³é.\n";
+            cout << "ÐœÐ°ÑÐ¸Ð² Ð¿Ð¾Ñ€Ð¾Ð¶Ð½Ñ–Ð¹.\n";
             return;
         }
-        cout << "Ìàñèâ: ";
+        cout << "ÐœÐ°ÑÐ¸Ð²: ";
         for (int i = 0; i < size; i++)
             cout << arr[i] << " ";
         cout << endl;
@@ -87,7 +87,7 @@ public:
             }
         }
         if (index == -1) {
-            cout << "Åëåìåíò " << value << " íå çíàéäåíî.\n";
+            cout << "Ð•Ð»ÐµÐ¼ÐµÐ½Ñ‚ " << value << " Ð½Ðµ Ð·Ð½Ð°Ð¹Ð´ÐµÐ½Ð¾.\n";
             return;
         }
 
@@ -98,12 +98,12 @@ public:
         delete[] arr;
         arr = temp;
         size--;
-        cout << "Åëåìåíò " << value << " âèäàëåíî.\n";
+        cout << "Ð•Ð»ÐµÐ¼ÐµÐ½Ñ‚ " << value << " Ð²Ð¸Ð´Ð°Ð»ÐµÐ½Ð¾.\n";
     }
 
     void removeByIndex(int index) {
         if (index < 0 || index >= size) {
-            cout << "Íåïðàâèëüíèé ³íäåêñ.\n";
+            cout << "ÐÐµÐ¿Ñ€Ð°Ð²Ð¸Ð»ÑŒÐ½Ð¸Ð¹ Ñ–Ð½Ð´ÐµÐºÑ.\n";
             return;
         }
         long* temp = new long[size - 1];
@@ -113,7 +113,7 @@ public:
         delete[] arr;
         arr = temp;
         size--;
-        cout << "Åëåìåíò çà ³íäåêñîì " << index << " âèäàëåíî.\n";
+        cout << "Ð•Ð»ÐµÐ¼ÐµÐ½Ñ‚ Ð·Ð° Ñ–Ð½Ð´ÐµÐºÑÐ¾Ð¼ " << index << " Ð²Ð¸Ð´Ð°Ð»ÐµÐ½Ð¾.\n";
     }
 
     void sort(bool ascending = true) {
@@ -129,7 +129,7 @@ public:
 
     long min() const {
         if (size == 0) {
-            cout << "Ìàñèâ ïîðîæí³é.\n";
+            cout << "ÐœÐ°ÑÐ¸Ð² Ð¿Ð¾Ñ€Ð¾Ð¶Ð½Ñ–Ð¹.\n";
             return 0;
         }
         long minVal = arr[0];
@@ -140,7 +140,7 @@ public:
 
     long max() const {
         if (size == 0) {
-            cout << "Ìàñèâ ïîðîæí³é.\n";
+            cout << "ÐœÐ°ÑÐ¸Ð² Ð¿Ð¾Ñ€Ð¾Ð¶Ð½Ñ–Ð¹.\n";
             return 0;
         }
         long maxVal = arr[0];
@@ -178,9 +178,9 @@ int main() {
     a.sort(true);
     a.display();
 
-    cout << "Ì³í³ìóì: " << a.min() << endl;
-    cout << "Ìàêñèìóì: " << a.max() << endl;
-    cout << "Ñåðåäíº: " << a.average() << endl;
+    cout << "ÐœÑ–Ð½Ñ–Ð¼ÑƒÐ¼: " << a.min() << endl;
+    cout << "ÐœÐ°ÐºÑÐ¸Ð¼ÑƒÐ¼: " << a.max() << endl;
+    cout << "Ð¡ÐµÑ€ÐµÐ´Ð½Ñ”: " << a.average() << endl;
 
     Array b = a;
     b.display();
